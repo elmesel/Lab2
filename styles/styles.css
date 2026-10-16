@@ -96,6 +96,10 @@ main {
   align-items: stretch;
 }
 
+figure.gallery-grid-card {
+  margin: 0;
+}
+
 .gallery-grid-card {
   text-align: left;
   font-size: 12px;
