@@ -439,6 +439,17 @@ footer h2 {
   fill: rgb(253, 228, 228);
 }
 
+/* Keyboard focus styles for navigation links, buttons and form controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 4px;
+  border-radius: var(--radius-size);
+}
+
 /*These queries are learned from w3schools https://www.w3schools.com/Css/tryit.asp?filename=tryresponsive_mediaquery_breakpoints
 */
 @media only screen and (max-width: 599px) {
