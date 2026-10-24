@@ -146,28 +146,40 @@ figure.gallery-grid-card {
   margin-bottom: var(--page-vertical-margin);
 }
 
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 800px; /* Håller ihop formen snyggt */
+  margin: 0 auto;
+}
+
 input[type='text'],
+input[type='email'],
+input[type='tel'],
+select,
 textarea {
   width: 100%;
   padding: 8px;
   border: 1px solid var(--text-color);
   border-radius: 4px;
   box-sizing: border-box;
-  resize: vertical;
   background-color: white;
 }
 
-input[type='submit'] {
+input[type='submit'],
+input[type='reset'] {
   background-color: var(--text-color);
-
   color: white;
   padding: 8px;
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  min-width: 75px;
 }
 
-input[type='submit']:hover {
+input[type='submit']:hover,
+input[type='reset']:hover {
   background-color: rgb(182, 114, 92);
 }
 
@@ -178,18 +190,13 @@ input[type='submit']:hover {
   border-radius: 50%;
 }
 
-.form-first-half {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-align: left;
-}
+.form-first-half,
 .form-second-half {
   display: flex;
   flex-direction: column;
   gap: 12px;
   flex: 1;
-  text-align: left;
+  padding-bottom: 16px;
 }
 
 .label input {
@@ -201,16 +208,23 @@ input[type='submit']:hover {
   flex: 1;
 }
 .message-area textarea {
-  margin-top: 4px;
-  flex: 1;
-  height: 100%;
   box-sizing: border-box;
-  resize: vertical;
+  height: 100%;
+  resize: both;
+  padding: 8px;
 }
 
-.contact-form {
+.form-halves {
   display: flex;
   gap: 12px;
+  width: 100%;
+}
+
+.form-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
 }
 
 #projects-section {
@@ -396,7 +410,6 @@ footer h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  justify-content:;
 }
 
 .footer-social-media {
@@ -495,8 +508,13 @@ select:focus-visible {
     margin: 0;
   }
 
-  .contact-form {
+  .form-halves {
     flex-direction: column;
+  }
+
+  .message-area textarea {
+    min-height: 150px;
+    resize: vertical;
   }
 
   #projects-section {
@@ -558,7 +576,7 @@ select:focus-visible {
 
   .card img {
     width: 86%;
-    height: 180;
+    height: 180px;
   }
 
   #about-section .experience,

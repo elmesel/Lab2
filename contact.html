@@ -28,42 +28,46 @@
           </section>
 
           <form action="mailto:someone@example.com" class="contact-form">
-            <div class="form-first-half">
-              <div class="label-input">
-                <label for="fname">First name: </label>
-                <input type="text" id="fname" name="firstname" placeholder="First name" required />
-              </div>
-              <div class="label-input">
-                <label for="lname">Last name: </label>
-                <input type="text" id="lname" name="lastname" placeholder="Last name" required />
-              </div>
+            <div class="form-halves">
+              <div class="form-first-half">
+                <div class="label-input">
+                  <label for="fname">First name: </label>
+                  <input type="text" id="fname" name="firstname" placeholder="First name" required />
+                </div>
+                <div class="label-input">
+                  <label for="lname">Last name: </label>
+                  <input type="text" id="lname" name="lastname" placeholder="Last name" required />
+                </div>
 
-              <div class="label-input">
-                <label for="email">Email: </label>
-                <input type="email" id="email" name="email" placeholder="Email" required />
-              </div>
+                <div class="label-input">
+                  <label for="email">Email: </label>
+                  <input type="email" id="email" name="email" placeholder="Email" required />
+                </div>
 
-              <div class="label-input">
-                <label for="phone">Phone number: </label>
-                <input type="tel" id="phone" name="phone" placeholder="Phone number" />
-              </div>
+                <div class="label-input">
+                  <label for="phone">Phone number: </label>
+                  <input type="tel" id="phone" name="phone" placeholder="Phone number" />
+                </div>
 
-              <div class="label-input">
-                <label for="subject">Subject: </label>
-                <select id="subject" name="subject" required>
-                  <option value="" disabled selected>Select a subject...</option>
-                  <option value="general">General</option>
-                  <option value="suggestions">Suggestions</option>
-                  <option value="other">Other</option>
-                </select>
+                <div class="label-input">
+                  <label for="subject">Subject: </label>
+                  <select id="subject" name="subject" required>
+                    <option value="" disabled selected>Select a subject...</option>
+                    <option value="general">General</option>
+                    <option value="suggestions">Suggestions</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-second-half">
+                <div class="message-area">
+                  <label for="message">Message: </label>
+                  <textarea id="message" name="message" minlength="20" placeholder="Write your message here" required></textarea>
+                </div>
               </div>
             </div>
-            <div class="form-second-half">
-              <div class="message-area">
-                <label for="message">Message: </label>
-                <textarea id="message" name="message" minlength="20" placeholder="Write your message here" required></textarea>
-              </div>
 
+            <div class="form-buttons">
               <input type="reset" value="Reset" id="reset" />
               <input type="submit" value="Send" id="submit" />
             </div>
