@@ -8,19 +8,31 @@ const resetButton = document.getElementById('reset');
 const sendButton = document.getElementById('submit');
 const form = document.getElementById('contact-form');
 
-// Validate name function
-function validateName() {
+// Validate first name function
+function validateFirstName() {
   const nameRegex = /^[A-Za-z]+$/;
 
   return nameRegex.test(fnameInput.value);
+}
+
+// Validate last name function
+function validateLastName() {
+  const nameRegex = /^[A-Za-z]+$/;
+
+  return nameRegex.test(lnameInput.value);
 }
 
 //Added event listener to the form submit event
 form.addEventListener('submit', function (event) {
   event.preventDefault();
 
-  if (!validateName()) {
+  if (!validateFirstName()) {
     alert('Please enter a valid first name, no numbers or special characters.');
+    return;
+  }
+
+  if (!validateLastName()) {
+    alert('Please enter a valid last name, no numbers or special characters.');
     return;
   }
 
