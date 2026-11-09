@@ -14,6 +14,12 @@ function validateName(name) {
   return nameRegex.test(name);
 }
 
+// Validate email function
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
 // Function to set error message and add invalid class to input element
 const setErrorMessage = (inputElement, message) => {
   const pElement = inputElement.parentElement;
@@ -53,6 +59,13 @@ form.addEventListener('submit', function (event) {
     isValid = false;
   } else {
     setValid(lnameInput);
+  }
+
+  if (!validateEmail(emailInput.value)) {
+    setErrorMessage(emailInput, 'Please enter a valid email, must include @ and domain');
+    isValid = false;
+  } else {
+    setValid(emailInput);
   }
 
   if (!isValid) {
