@@ -20,6 +20,15 @@ function validateEmail(email) {
   return emailRegex.test(email);
 }
 
+// Validate message function
+function validateMessage(message) {
+  if (message.length > 20) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 // Function to set error message and add invalid class to input element
 const setErrorMessage = (inputElement, message) => {
   const pElement = inputElement.parentElement;
@@ -66,6 +75,13 @@ form.addEventListener('submit', function (event) {
     isValid = false;
   } else {
     setValid(emailInput);
+  }
+
+  if (!validateMessage(messageInput.value)) {
+    setErrorMessage(messageInput, 'Please enter a message of at least 20 characters');
+    isValid = false;
+  } else {
+    setValid(messageInput);
   }
 
   if (!isValid) {

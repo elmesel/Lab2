@@ -192,7 +192,6 @@ input[type='reset']:hover {
 }
 
 .label-input {
-  margin-top: 4px;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -237,8 +236,7 @@ input[type='reset']:hover {
 
 .error-message {
   color: #f94144;
-  font-size: 12px;
-  min-height: 18px;
+  font-size: 10px;
   display: block;
   margin-top: 2px;
   visibility: hidden;
@@ -252,6 +250,10 @@ input[type='reset']:hover {
 }
 
 input.invalid {
+  border-color: #f94144;
+}
+
+textarea.invalid {
   border-color: #f94144;
 }
 
