@@ -22,19 +22,50 @@ function validateLastName() {
   return nameRegex.test(lnameInput.value);
 }
 
-//Added event listener to the form submit event
+// Function to set error message and add invalid class to input element
+const setErrorMessage = (inputElement, message) => {
+  const pElement = inputElement.parentElement;
+  const errorMessageElement = pElement.querySelector('.error-message');
+  console.log('error');
+  if (errorMessageElement) {
+    errorMessageElement.textContent = message;
+    errorMessageElement.style.visibility = 'visible';
+  }
+  inputElement.classList.add('invalid');
+};
+
+const setValid = (inputElement) => {
+  const pElement = inputElement.parentElement;
+  const errorMessageElement = pElement.querySelector('.error-message');
+  if (errorMessageElement) {
+    errorMessageElement.textContent = '';
+    errorMessageElement.style.visibility = 'hidden';
+  }
+  inputElement.classList.remove('invalid');
+};
+
+// Added event listener to the form submit event
 form.addEventListener('submit', function (event) {
   event.preventDefault();
+  let isValid = true;
 
   if (!validateFirstName()) {
-    alert('Please enter a valid first name, no numbers or special characters.');
-    return;
+    setErrorMessage(fnameInput, 'Please enter a valid first name, no numbers or special characters.');
+    isValid = false;
+  } else {
+    setValid(fnameInput);
   }
 
   if (!validateLastName()) {
-    alert('Please enter a valid last name, no numbers or special characters.');
+    setErrorMessage(lnameInput, 'Please enter a valid last name, no numbers or special characters.');
+    isValid = false;
+  } else {
+    setValid(lnameInput);
+  }
+
+  if (!isValid) {
     return;
   }
 
-  alert('The form was submitted successfully!');
+  //alert('The form was submitted successfully!');
 });

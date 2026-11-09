@@ -150,8 +150,9 @@ figure.gallery-grid-card {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 800px; /* Håller ihop formen snyggt */
+  max-width: 800px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 input[type='text'],
@@ -161,7 +162,7 @@ select,
 textarea {
   width: 100%;
   padding: 8px;
-  border: 1px solid var(--text-color);
+  border: 2px solid var(--text-color);
   border-radius: 4px;
   box-sizing: border-box;
   background-color: white;
@@ -190,18 +191,14 @@ input[type='reset']:hover {
   border-radius: 50%;
 }
 
-.form-first-half,
-.form-second-half {
+.label-input {
+  margin-top: 4px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  flex: 1;
-  padding-bottom: 16px;
+  width: 100%;
+  min-width: 0;
 }
 
-.label input {
-  margin-top: 4px;
-}
 .message-area {
   display: flex;
   flex-direction: column;
@@ -215,10 +212,20 @@ input[type='reset']:hover {
 }
 
 .form-halves {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   width: 100%;
   text-align: left;
+}
+
+.form-first-half,
+.form-second-half {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  width: 294px;
 }
 
 .form-buttons {
@@ -226,6 +233,36 @@ input[type='reset']:hover {
   display: flex;
   justify-content: center;
   gap: 4px;
+}
+
+.error-message {
+  color: #f94144;
+  font-size: 12px;
+  min-height: 18px;
+  display: block;
+  margin-top: 2px;
+  visibility: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+.error-message.visible {
+  visibility: visible;
+}
+
+input.invalid {
+  border-color: #f94144;
+}
+
+.error-message[style*='visibility: visible'] {
+  visibility: visible;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 #projects-section {
@@ -453,7 +490,6 @@ footer h2 {
   fill: rgb(253, 228, 228);
 }
 
-/* Keyboard focus styles for navigation links, buttons and form controls */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -464,8 +500,6 @@ select:focus-visible {
   border-radius: var(--radius-size);
 }
 
-/*These queries are learned from w3schools https://www.w3schools.com/Css/tryit.asp?filename=tryresponsive_mediaquery_breakpoints
-*/
 @media only screen and (max-width: 599px) {
   .navigation-container {
     flex-direction: column;
@@ -510,7 +544,13 @@ select:focus-visible {
   }
 
   .form-halves {
+    display: flex;
     flex-direction: column;
+  }
+
+  .form-first-half,
+  .form-second-half {
+    width: 300px;
   }
 
   .message-area textarea {
