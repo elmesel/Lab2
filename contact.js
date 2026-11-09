@@ -8,18 +8,10 @@ const resetButton = document.getElementById('reset');
 const sendButton = document.getElementById('submit');
 const form = document.getElementById('contact-form');
 
-// Validate first name function
-function validateFirstName() {
+// Validate either first or last name function
+function validateName(name) {
   const nameRegex = /^[A-Za-z]+$/;
-
-  return nameRegex.test(fnameInput.value);
-}
-
-// Validate last name function
-function validateLastName() {
-  const nameRegex = /^[A-Za-z]+$/;
-
-  return nameRegex.test(lnameInput.value);
+  return nameRegex.test(name);
 }
 
 // Function to set error message and add invalid class to input element
@@ -49,14 +41,14 @@ form.addEventListener('submit', function (event) {
   event.preventDefault();
   let isValid = true;
 
-  if (!validateFirstName()) {
+  if (!validateName(fnameInput.value)) {
     setErrorMessage(fnameInput, 'Please enter a valid first name, no numbers or special characters.');
     isValid = false;
   } else {
     setValid(fnameInput);
   }
 
-  if (!validateLastName()) {
+  if (!validateName(lnameInput.value)) {
     setErrorMessage(lnameInput, 'Please enter a valid last name, no numbers or special characters.');
     isValid = false;
   } else {
