@@ -36,7 +36,7 @@ function clearForm() {
 }
 
 // Function to set error message and add invalid class to input element
-const setErrorMessage = (inputElement, message) => {
+const showError = (inputElement, message) => {
   const pElement = inputElement.parentElement;
   const errorMessageElement = pElement.querySelector('.error-message');
   console.log('error');
@@ -47,7 +47,7 @@ const setErrorMessage = (inputElement, message) => {
   inputElement.classList.add('invalid');
 };
 
-const setValid = (inputElement) => {
+const clearError = (inputElement) => {
   const pElement = inputElement.parentElement;
   const errorMessageElement = pElement.querySelector('.error-message');
   if (errorMessageElement) {
@@ -63,31 +63,31 @@ form.addEventListener('submit', function (event) {
   let isValid = true;
 
   if (!validateName(fnameInput.value)) {
-    setErrorMessage(fnameInput, 'Please enter a valid first name, no numbers or special characters.');
+    showError(fnameInput, 'Please enter a valid first name, no numbers or special characters.');
     isValid = false;
   } else {
-    setValid(fnameInput);
+    clearError(fnameInput);
   }
 
   if (!validateName(lnameInput.value)) {
-    setErrorMessage(lnameInput, 'Please enter a valid last name, no numbers or special characters.');
+    showError(lnameInput, 'Please enter a valid last name, no numbers or special characters.');
     isValid = false;
   } else {
-    setValid(lnameInput);
+    clearError(lnameInput);
   }
 
   if (!validateEmail(emailInput.value)) {
-    setErrorMessage(emailInput, 'Please enter a valid email, must include @ and domain');
+    showError(emailInput, 'Please enter a valid email, must include @ and domain');
     isValid = false;
   } else {
-    setValid(emailInput);
+    clearError(emailInput);
   }
 
   if (!validateMessage(messageInput.value)) {
-    setErrorMessage(messageInput, 'Please enter a message of at least 20 characters');
+    showError(messageInput, 'Please enter a message of at least 20 characters');
     isValid = false;
   } else {
-    setValid(messageInput);
+    clearError(messageInput);
   }
 
   if (!isValid) {
