@@ -21,6 +21,15 @@ function validateEmail(email) {
   return emailRegex.test(email);
 }
 
+// Validate subject function
+function validateSubject(subject) {
+  if (subject !== '') {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 // Validate message function
 function validateMessage(message) {
   if (message.length >= 20) {
@@ -104,6 +113,13 @@ form.addEventListener('submit', function (event) {
     isValid = false;
   } else {
     clearError(emailInput);
+  }
+
+  if (!validateSubject(subjectInput.value)) {
+    showError(subjectInput, 'Please select a subject');
+    isValid = false;
+  } else {
+    clearError(subjectInput);
   }
 
   if (!validateMessage(messageInput.value)) {
