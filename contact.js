@@ -8,6 +8,7 @@ const resetButton = document.getElementById('clear');
 const sendButton = document.getElementById('submit');
 const form = document.getElementById('contact-form');
 const characterCounter = document.getElementById('character-counter');
+const alertBox = document.getElementById('custom-alert');
 
 // Validate either first or last name function
 function validateName(name) {
@@ -133,6 +134,14 @@ form.addEventListener('submit', function (event) {
     return;
   }
 
-  alert('The form was submitted successfully!');
+  //alert('Thank you ' + fnameInput.value + '! I will contact you soon!');
+  alertBox.textContent = 'Thank you ' + fnameInput.value + '! I will contact you soon!';
+  alertBox.classList.add('show');
+
+  // Timeout on 3 seconds
+  setTimeout(() => {
+    alertBox.classList.remove('show');
+  }, 3000);
+
   clearForm();
 });

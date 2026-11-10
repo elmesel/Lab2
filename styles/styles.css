@@ -234,6 +234,37 @@ input[type='button']:hover {
   padding-left: 4px;
 }
 
+/* I got inspiration from AI with this styling */
+.alert-box {
+  position: fixed;
+
+  /* Placement of the box */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background-color: var(--nav-foot-color);
+  color: var(--text-color);
+  padding: 20px 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+
+  /* Fade out effect */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+/* Class added to show the box */
+.alert-box.show {
+  opacity: 1;
+  visibility: visible;
+}
+
 .form-buttons {
   width: 100%;
   display: flex;
