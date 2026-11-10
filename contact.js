@@ -45,6 +45,13 @@ function clearForm() {
   form.reset();
   characterCounter.textContent = '0/20 characters';
   characterCounter.style.color = 'black';
+
+  // To get rid of border colors and errors
+  const inputs = [fnameInput, lnameInput, emailInput, phoneInput, subjectInput, messageInput];
+  inputs.forEach((input) => {
+    clearError(input);
+    input.classList.remove('valid');
+  });
 }
 
 // Function to set error message and add invalid class to input element
