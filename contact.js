@@ -57,6 +57,7 @@ const showError = (inputElement, message) => {
     errorMessageElement.style.visibility = 'visible';
   }
   inputElement.classList.add('invalid');
+  inputElement.classList.remove('valid');
 };
 
 const clearError = (inputElement) => {
@@ -67,6 +68,7 @@ const clearError = (inputElement) => {
     errorMessageElement.style.visibility = 'hidden';
   }
   inputElement.classList.remove('invalid');
+  inputElement.classList.add('valid');
 };
 
 // Added event listener to the clear button
