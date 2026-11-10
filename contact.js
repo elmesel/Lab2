@@ -29,6 +29,12 @@ function validateMessage(message) {
   }
 }
 
+// Clear form function
+function clearForm() {
+  console.log(form);
+  form.reset();
+}
+
 // Function to set error message and add invalid class to input element
 const setErrorMessage = (inputElement, message) => {
   const pElement = inputElement.parentElement;
@@ -88,5 +94,6 @@ form.addEventListener('submit', function (event) {
     return;
   }
 
-  //alert('The form was submitted successfully!');
+  alert('The form was submitted successfully!');
+  clearForm();
 });

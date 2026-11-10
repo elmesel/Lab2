@@ -169,7 +169,7 @@ textarea {
 }
 
 input[type='submit'],
-input[type='reset'] {
+input[type='button'] {
   background-color: var(--text-color);
   color: white;
   padding: 8px;
@@ -180,7 +180,7 @@ input[type='reset'] {
 }
 
 input[type='submit']:hover,
-input[type='reset']:hover {
+input[type='button']:hover {
   background-color: rgb(182, 114, 92);
 }
 
