@@ -7,6 +7,7 @@ const messageInput = document.getElementById('message');
 const resetButton = document.getElementById('clear');
 const sendButton = document.getElementById('submit');
 const form = document.getElementById('contact-form');
+const characterCounter = document.getElementById('character-counter');
 
 // Validate either first or last name function
 function validateName(name) {
@@ -22,7 +23,7 @@ function validateEmail(email) {
 
 // Validate message function
 function validateMessage(message) {
-  if (message.length > 20) {
+  if (message.length >= 20) {
     return true;
   } else {
     return false;
@@ -31,8 +32,9 @@ function validateMessage(message) {
 
 // Clear form function
 function clearForm() {
-  console.log(form);
   form.reset();
+  characterCounter.textContent = '0/20 characters';
+  characterCounter.style.color = 'black';
 }
 
 // Function to set error message and add invalid class to input element
@@ -57,10 +59,25 @@ const clearError = (inputElement) => {
   inputElement.classList.remove('invalid');
 };
 
-//
+// Added event listener to the clear button
 resetButton.addEventListener('click', function (event) {
   event.preventDefault();
   clearForm();
+});
+
+// Added event listener to the text area for character counter
+messageInput.addEventListener('input', function () {
+  if (messageInput.value.length >= 20) {
+    characterCounter.textContent = messageInput.value.length + '/20 characters';
+    characterCounter.style.color = 'green';
+  } else if (messageInput.value.length > 0 && messageInput.value.length < 20) {
+    characterCounter.textContent = messageInput.value.length + '/20 characters';
+    characterCounter.style.color = '#f94144';
+  } else {
+    characterCounter.textContent = messageInput.value.length + '/20 characters';
+
+    characterCounter.style.color = 'black';
+  }
 });
 
 // Added event listener to the form submit event

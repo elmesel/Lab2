@@ -227,6 +227,12 @@ input[type='button']:hover {
   width: 294px;
 }
 
+#character-counter {
+  height: 8px;
+  color: black;
+  padding-left: 4px;
+}
+
 .form-buttons {
   width: 100%;
   display: flex;
