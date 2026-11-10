@@ -4,7 +4,7 @@ const emailInput = document.getElementById('email');
 const phoneInput = document.getElementById('phone');
 const subjectInput = document.getElementById('subject');
 const messageInput = document.getElementById('message');
-const resetButton = document.getElementById('reset');
+const resetButton = document.getElementById('clear');
 const sendButton = document.getElementById('submit');
 const form = document.getElementById('contact-form');
 
@@ -56,6 +56,12 @@ const clearError = (inputElement) => {
   }
   inputElement.classList.remove('invalid');
 };
+
+//
+resetButton.addEventListener('click', function (event) {
+  event.preventDefault();
+  clearForm();
+});
 
 // Added event listener to the form submit event
 form.addEventListener('submit', function (event) {
