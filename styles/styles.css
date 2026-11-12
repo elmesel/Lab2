@@ -167,6 +167,7 @@ textarea {
   border-radius: 4px;
   box-sizing: border-box;
   background-color: white;
+  transition: border-color 0.3s ease;
 }
 
 input[type='submit'],
@@ -190,6 +191,11 @@ input[type='button']:hover {
   height: 200px;
   object-fit: cover;
   border-radius: 50%;
+}
+
+label {
+  font-weight: bold;
+  padding-bottom: 1px;
 }
 
 .label-input {
@@ -225,7 +231,8 @@ input[type='button']:hover {
   flex-direction: column;
   gap: 12px;
   padding-bottom: 16px;
-  width: 294px;
+  width: 100%;
+  max-width: 400px;
 }
 
 #character-counter {
@@ -252,7 +259,7 @@ input[type='button']:hover {
   font-family: Arial, sans-serif;
   z-index: 1000;
 
-  /* Fade out effect */
+  /* Fade out */
   opacity: 0;
   visibility: hidden;
   transition:
@@ -260,7 +267,6 @@ input[type='button']:hover {
     visibility 0.5s ease;
 }
 
-/* Class added to show the box */
 .alert-box.show {
   opacity: 1;
   visibility: visible;
@@ -278,14 +284,20 @@ input[type='button']:hover {
   font-size: 10px;
   display: block;
   margin-top: 2px;
-  visibility: hidden;
   width: 100%;
   box-sizing: border-box;
   overflow-wrap: break-word;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.1s ease,
+    visibility 0.1s ease;
 }
 
 .error-message.visible {
   visibility: visible;
+  opacity: 1;
 }
 
 input.invalid,
@@ -716,5 +728,12 @@ select:focus-visible {
   }
   .cards {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media only screen and (min-width: 1000px) {
+  .form-halves {
+    grid-template-columns: 294px 294px;
+    justify-content: center;
   }
 }

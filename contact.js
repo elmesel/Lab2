@@ -61,7 +61,7 @@ const showError = (inputElement, message) => {
   console.log('error');
   if (errorMessageElement) {
     errorMessageElement.textContent = message;
-    errorMessageElement.style.visibility = 'visible';
+    errorMessageElement.classList.add('visible');
   }
   inputElement.classList.add('invalid');
   inputElement.classList.remove('valid');
@@ -72,7 +72,7 @@ const clearError = (inputElement) => {
   const errorMessageElement = pElement.querySelector('.error-message');
   if (errorMessageElement) {
     errorMessageElement.textContent = '';
-    errorMessageElement.style.visibility = 'hidden';
+    errorMessageElement.classList.remove('visible');
   }
   inputElement.classList.remove('invalid');
   inputElement.classList.add('valid');
