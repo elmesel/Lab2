@@ -254,6 +254,7 @@ label {
   background-color: var(--nav-foot-color);
   color: var(--text-color);
   padding: 20px 40px;
+  border: 2px solid var(--text-color);
   border-radius: 8px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   font-family: Arial, sans-serif;
@@ -555,10 +556,16 @@ button:focus-visible {
   border-radius: var(--radius-size);
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: blue; /* Själv ramen blir blå vid klick */
+}
+
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid blue;
+  outline: 3px solid var(--text-color);
   outline-offset: 4px;
   border-radius: var(--radius-size);
 }
