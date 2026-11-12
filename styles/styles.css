@@ -368,6 +368,19 @@ select.valid {
   object-fit: cover;
 }
 
+#project-gallery-section {
+  background-color: white;
+  margin-top: var(--page-vertical-margin);
+  margin-left: var(--page-horizontal-margin);
+  margin-right: var(--page-horizontal-margin);
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--page-vertical-margin);
+}
+
 #about-section {
   max-width: 1200px;
   margin: 0 auto;

@@ -55,3 +55,27 @@ const projects = [
     link: 'https://example.com',
   },
 ];
+
+const projectGalleryDiv = document.getElementById('project-gallery');
+console.log(projectGalleryDiv);
+
+projects.forEach((project) => {
+  // Create the container div tag for the card
+  const projectCardDiv = document.createElement('div');
+  projectCardDiv.classList.add('project-card');
+
+  // Create the title h3 tag
+  const h3Element = document.createElement('h3');
+  h3Element.innerText = project.title;
+
+  // Create the title h3 tag
+  const descriptionParagraph = document.createElement('p');
+  descriptionParagraph.innerText = project.description;
+
+  // Append the tags on the div
+  projectCardDiv.append(h3Element);
+  projectCardDiv.append(descriptionParagraph);
+
+  // Append the project-card div to the div for the gallery
+  projectGalleryDiv.append(projectCardDiv);
+});
