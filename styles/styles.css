@@ -680,6 +680,12 @@ select:focus-visible {
   .gallery-grid-container {
     grid-template-columns: 1fr;
   }
+
+  #project-gallery {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .footer-social-media,
   .footer-titles {
     flex-wrap: wrap;
@@ -759,6 +765,11 @@ select:focus-visible {
     margin: auto;
   }
 
+  #project-gallery-section {
+    background-color: var(--bg-color);
+    margin: 0;
+  }
+
   .hero-section {
     flex-direction: column;
   }
@@ -802,6 +813,10 @@ select:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  #project-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   #about-section .cards {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -811,6 +826,11 @@ select:focus-visible {
   .gallery-grid-container {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  #project-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   #about-section .hero-section {
     grid-template-columns: 1fr 1fr;
   }
