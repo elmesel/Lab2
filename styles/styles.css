@@ -91,7 +91,6 @@ main {
   max-width: 900px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-
   gap: 12px;
   align-items: stretch;
 }
@@ -323,6 +322,8 @@ select.valid {
   box-sizing: border-box;
 }
 
+/* Project page CSS*/
+
 #projects-section {
   background-color: white;
   margin-top: var(--page-vertical-margin);
@@ -335,6 +336,7 @@ select.valid {
   align-items: center;
   margin-bottom: var(--page-vertical-margin);
 }
+
 .projects {
   margin-bottom: 16px;
   background-color: var(--bg-color);
@@ -380,6 +382,45 @@ select.valid {
   align-items: center;
   margin-bottom: var(--page-vertical-margin);
 }
+
+#project-gallery {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.project-card {
+  border: 2px solid var(--text-color);
+  border-radius: var(--radius-size);
+}
+
+.project-card .image {
+  width: 100%;
+  border-radius: var(--radius-size);
+}
+
+.project-card img {
+  border-radius: var(--radius-size) var(--radius-size) 0 0;
+
+  width: 100%;
+}
+
+.project-card .description {
+  height: 30px;
+}
+
+.project-card a {
+  color: var(--text-color);
+}
+
+.project-card .category {
+  background-color: var(--bg-color);
+}
+
+/* About Page */
 
 #about-section {
   max-width: 1200px;
@@ -472,6 +513,7 @@ select.valid {
   grid-template-columns: 1fr;
   gap: 32px;
 }
+
 .card {
   background-color: white;
   transition: transform 0.2s ease-in-out;
@@ -501,6 +543,8 @@ select.valid {
 .card:hover {
   transform: translateY(-8px);
 }
+
+/* Footer CSS */
 
 footer {
   background-color: var(--nav-foot-color);
@@ -572,7 +616,7 @@ button:focus-visible {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: blue; /* Själv ramen blir blå vid klick */
+  border-color: blue;
 }
 
 input:focus-visible,

@@ -76,10 +76,12 @@ projects.forEach((project) => {
   // Create the category tag
   const categoryTag = document.createElement('p');
   categoryTag.innerText = project.category;
+  categoryTag.classList.add('category');
 
   // Create the description paragraph tag
   const descriptionParagraph = document.createElement('p');
   descriptionParagraph.innerText = project.description;
+  descriptionParagraph.classList.add('description');
 
   // Create the link tag
   const linkTag = document.createElement('a');
@@ -87,12 +89,24 @@ projects.forEach((project) => {
   linkTag.target = '._blank';
   linkTag.innerText = 'Go see my project here';
 
-  // Append the tags on the div
-  projectCardDiv.append(imageTag);
-  projectCardDiv.append(h3Element);
-  projectCardDiv.append(categoryTag);
-  projectCardDiv.append(descriptionParagraph);
-  projectCardDiv.append(linkTag);
+  const imageAreaDiv = document.createElement('div');
+  imageAreaDiv.classList.add('image-area');
+
+  const textAreaDiv = document.createElement('div');
+  textAreaDiv.classList.add('text-area');
+
+  // Append the image tag to the image area tag
+  imageAreaDiv.append(imageTag);
+
+  // Append the title, category, description and link tag to the text area tag
+  textAreaDiv.append(h3Element);
+  textAreaDiv.append(categoryTag);
+  textAreaDiv.append(descriptionParagraph);
+  textAreaDiv.append(linkTag);
+
+  // Append the tags on the main div
+  projectCardDiv.append(imageAreaDiv);
+  projectCardDiv.append(textAreaDiv);
 
   // Append the project-card div to the div for the gallery
   projectGalleryDiv.append(projectCardDiv);
