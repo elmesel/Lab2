@@ -64,17 +64,35 @@ projects.forEach((project) => {
   const projectCardDiv = document.createElement('div');
   projectCardDiv.classList.add('project-card');
 
+  // Create the image tag
+  const imageTag = document.createElement('img');
+  imageTag.src = project.image;
+  imageTag.alt = project.title;
+
   // Create the title h3 tag
   const h3Element = document.createElement('h3');
   h3Element.innerText = project.title;
 
-  // Create the title h3 tag
+  // Create the category tag
+  const categoryTag = document.createElement('p');
+  categoryTag.innerText = project.category;
+
+  // Create the description paragraph tag
   const descriptionParagraph = document.createElement('p');
   descriptionParagraph.innerText = project.description;
 
+  // Create the link tag
+  const linkTag = document.createElement('a');
+  linkTag.href = project.link;
+  linkTag.target = '._blank';
+  linkTag.innerText = 'Go see my project here';
+
   // Append the tags on the div
+  projectCardDiv.append(imageTag);
   projectCardDiv.append(h3Element);
+  projectCardDiv.append(categoryTag);
   projectCardDiv.append(descriptionParagraph);
+  projectCardDiv.append(linkTag);
 
   // Append the project-card div to the div for the gallery
   projectGalleryDiv.append(projectCardDiv);
