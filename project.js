@@ -40,7 +40,7 @@ const projects = [
     id: 5,
     title: 'Recipe Finder App',
     description: 'Search and filter delicious recipes with ingredient breakdowns',
-    category: 'School project',
+    category: 'School Project',
     technologies: ['Vue.js', 'Tailwind CSS', 'API'],
     image: 'https://placehold.co/200x200',
     link: 'https://example.com',
@@ -110,4 +110,23 @@ projects.forEach((project) => {
 
   // Append the project-card div to the div for the gallery
   projectGalleryDiv.append(projectCardDiv);
+});
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+console.log(filterButtons);
+
+filterButtons.forEach((filterButton) => {
+  console.log(filterButton);
+
+  filterButton.addEventListener('click', function (event) {
+    console.log(event.target);
+    console.log(event.target.getAttribute('data-category'));
+
+    clickedCategory = event.target.getAttribute('data-category');
+    const filteredProjects = projects.filter((project) => {
+      return project.category === clickedCategory;
+    });
+    console.log(filteredProjects);
+  });
 });
