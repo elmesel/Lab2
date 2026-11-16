@@ -64,6 +64,22 @@ function showProjects(projectArray) {
   // We need to clear the page of recent cards
   projectGalleryDiv.replaceChildren();
 
+  // Grab the filter container tag where we want to display the project counter
+  const filterContainer = document.getElementById('filter-container');
+
+  // Since this function will run every time a filter is clicked, we check if have a project counter element already
+  let projectCounter = document.getElementById('project-counter');
+
+  // If not we create one, in other words the initial run
+  if (!projectCounter) {
+    projectCounter = document.createElement('p');
+    projectCounter.id = 'project-counter';
+    filterContainer.append(projectCounter);
+  }
+
+  // We change the text with the updated amounts
+  projectCounter.innerText = `Showing ${projectArray.length} out of ${projects.length} projects`;
+
   // Go through each project in the project array and create a card of it
   projectArray.forEach((project) => {
     // Create the container div tag for the card
@@ -121,6 +137,11 @@ function showProjects(projectArray) {
 
 // Initially call the showProjects function with the complete projects array
 showProjects(projects);
+
+//projectArray.length
+//const projectCounter = document.createElement('p');
+//projectCounter.innerText = `Showing ${projectArray.length}`;
+//projectGalleryDiv.append(projectCounter);
 
 // Grab all filter buttons
 const filterButtons = document.querySelectorAll('.filter-btn');
