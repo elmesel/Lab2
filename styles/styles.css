@@ -386,12 +386,15 @@ select.valid {
 }
 
 #project-gallery {
+  margin-top: 10px;
   width: 100%;
   max-width: 900px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   align-items: stretch;
+  align-content: start;
+  min-height: 690px;
 }
 
 .project-card {
