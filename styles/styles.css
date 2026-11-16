@@ -392,6 +392,7 @@ select.valid {
   justify-content: center;
   gap: 4px;
 }
+
 .filter-btn {
   background-color: white;
   color: var(--text-color);
