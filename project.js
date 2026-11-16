@@ -78,7 +78,7 @@ function showProjects(projectArray) {
   }
 
   // We change the text with the updated amounts
-  projectCounter.innerText = `Showing ${projectArray.length} out of ${projects.length} projects`;
+  projectCounter.innerHTML = `Showing <span class="project-number"> ${projectArray.length} </span> out of <span class="project-number"> ${projects.length}</span> projects`;
 
   // Go through each project in the project array and create a card of it
   projectArray.forEach((project) => {

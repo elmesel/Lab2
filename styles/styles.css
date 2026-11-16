@@ -405,8 +405,13 @@ select.valid {
   margin: 16px 0 8px 0;
   font-size: 12px;
   color: var(--text-color);
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
+}
+
+.project-number {
+  font-size: 13px;
+  font-weight: bold;
 }
 
 #project-gallery {
@@ -428,6 +433,14 @@ select.valid {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .project-card .image-area img {
