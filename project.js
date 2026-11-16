@@ -6,7 +6,7 @@ const projects = [
     description: 'My personal portfolio built with HTML, CSS, and JavaScript',
     category: 'Web Development',
     technologies: ['HTML', 'CSS', 'JavaScript'],
-    image: 'https://placehold.co/200x200',
+    image: 'images/football-quiz.jpeg',
     link: 'https://example.com',
   },
   {
@@ -15,7 +15,7 @@ const projects = [
     description: 'A simple todo application',
     category: 'Web Development',
     technologies: ['HTML', 'CSS', 'JavaScript'],
-    image: 'https://placehold.co/200x200',
+    image: 'images/geo-quiz.jpeg',
     link: 'https://example.com',
   },
   {
@@ -24,7 +24,7 @@ const projects = [
     description: 'A real-time weather application using OpenWeather API',
     category: 'Web Development',
     technologies: ['JavaScript', 'API', 'CSS'],
-    image: 'https://placehold.co/200x200',
+    image: 'images/map.jpeg',
     link: 'https://example.com',
   },
   {
@@ -33,7 +33,7 @@ const projects = [
     description: 'A fully responsive online store with a shopping cart and checkout flow',
     category: 'Full Stack',
     technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
-    image: 'https://placehold.co/200x200',
+    image: 'images/map.jpeg',
     link: 'https://example.com',
   },
   {
@@ -42,7 +42,7 @@ const projects = [
     description: 'Search and filter delicious recipes with ingredient breakdowns',
     category: 'School Project',
     technologies: ['Vue.js', 'Tailwind CSS', 'API'],
-    image: 'https://placehold.co/200x200',
+    image: 'images/geo-quiz.jpeg',
     link: 'https://example.com',
   },
   {
@@ -51,7 +51,7 @@ const projects = [
     description: 'A command-line tool to track monthly budgeting and spending habits',
     category: 'Software Engineering',
     technologies: ['Python', 'Click', 'SQLite'],
-    image: 'https://placehold.co/200x200',
+    image: 'images/football-quiz.jpeg',
     link: 'https://example.com',
   },
 ];

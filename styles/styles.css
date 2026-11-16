@@ -386,6 +386,12 @@ select.valid {
   margin-bottom: var(--page-vertical-margin);
 }
 
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
 .filter-btn {
   background-color: white;
   color: var(--text-color);
