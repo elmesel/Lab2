@@ -59,63 +59,73 @@ const projects = [
 const projectGalleryDiv = document.getElementById('project-gallery');
 console.log(projectGalleryDiv);
 
-projects.forEach((project) => {
-  // Create the container div tag for the card
-  const projectCardDiv = document.createElement('div');
-  projectCardDiv.classList.add('project-card');
+function showProjects(projectArray) {
+  // We need to clear the page of recent cards
+  projectGalleryDiv.replaceChildren();
 
-  // Create the image tag
-  const imageTag = document.createElement('img');
-  imageTag.src = project.image;
-  imageTag.alt = project.title;
+  // Go through each project in the project array and create a card of it
+  projectArray.forEach((project) => {
+    // Create the container div tag for the card
+    const projectCardDiv = document.createElement('div');
+    projectCardDiv.classList.add('project-card');
 
-  // Create the title h3 tag
-  const h3Element = document.createElement('h3');
-  h3Element.innerText = project.title;
+    // Create the image tag
+    const imageTag = document.createElement('img');
+    imageTag.src = project.image;
+    imageTag.alt = project.title;
 
-  // Create the category tag
-  const categoryTag = document.createElement('p');
-  categoryTag.innerText = project.category;
-  categoryTag.classList.add('category');
+    // Create the title h3 tag
+    const h3Element = document.createElement('h3');
+    h3Element.innerText = project.title;
 
-  // Create the description paragraph tag
-  const descriptionParagraph = document.createElement('p');
-  descriptionParagraph.innerText = project.description;
-  descriptionParagraph.classList.add('description');
+    // Create the category tag
+    const categoryTag = document.createElement('p');
+    categoryTag.innerText = project.category;
+    categoryTag.classList.add('category');
 
-  // Create the link tag
-  const linkTag = document.createElement('a');
-  linkTag.href = project.link;
-  linkTag.target = '._blank';
-  linkTag.innerText = 'Go see my project here';
+    // Create the description paragraph tag
+    const descriptionParagraph = document.createElement('p');
+    descriptionParagraph.innerText = project.description;
+    descriptionParagraph.classList.add('description');
 
-  const imageAreaDiv = document.createElement('div');
-  imageAreaDiv.classList.add('image-area');
+    // Create the link tag
+    const linkTag = document.createElement('a');
+    linkTag.href = project.link;
+    linkTag.target = '._blank';
+    linkTag.innerText = 'Go see my project here';
 
-  const textAreaDiv = document.createElement('div');
-  textAreaDiv.classList.add('text-area');
+    const imageAreaDiv = document.createElement('div');
+    imageAreaDiv.classList.add('image-area');
 
-  // Append the image tag to the image area tag
-  imageAreaDiv.append(imageTag);
+    const textAreaDiv = document.createElement('div');
+    textAreaDiv.classList.add('text-area');
 
-  // Append the title, category, description and link tag to the text area tag
-  textAreaDiv.append(h3Element);
-  textAreaDiv.append(categoryTag);
-  textAreaDiv.append(descriptionParagraph);
-  textAreaDiv.append(linkTag);
+    // Append the image tag to the image area tag
+    imageAreaDiv.append(imageTag);
 
-  // Append the tags on the main div
-  projectCardDiv.append(imageAreaDiv);
-  projectCardDiv.append(textAreaDiv);
+    // Append the title, category, description and link tag to the text area tag
+    textAreaDiv.append(h3Element);
+    textAreaDiv.append(categoryTag);
+    textAreaDiv.append(descriptionParagraph);
+    textAreaDiv.append(linkTag);
 
-  // Append the project-card div to the div for the gallery
-  projectGalleryDiv.append(projectCardDiv);
-});
+    // Append the tags on the main div
+    projectCardDiv.append(imageAreaDiv);
+    projectCardDiv.append(textAreaDiv);
 
+    // Append the project-card div to the div for the gallery
+    projectGalleryDiv.append(projectCardDiv);
+  });
+}
+
+// Initially call the showProjects function with the complete projects array
+showProjects(projects);
+
+// Grab all filter buttons
 const filterButtons = document.querySelectorAll('.filter-btn');
-
 console.log(filterButtons);
 
+// Go through all filter buttons and add event listener and filter function
 filterButtons.forEach((filterButton) => {
   console.log(filterButton);
 
@@ -124,9 +134,20 @@ filterButtons.forEach((filterButton) => {
     console.log(event.target.getAttribute('data-category'));
 
     clickedCategory = event.target.getAttribute('data-category');
-    const filteredProjects = projects.filter((project) => {
-      return project.category === clickedCategory;
-    });
-    console.log(filteredProjects);
+
+    // If the user clicks the "All projects" button show all
+    if (clickedCategory === 'All') {
+      showProjects(projects);
+    }
+
+    // Else show the selected projects only
+    else {
+      const filteredProjects = projects.filter((project) => {
+        return project.category === clickedCategory;
+      });
+
+      // Call showProjects function with the filtered projects
+      showProjects(filteredProjects);
+    }
   });
 });
