@@ -436,11 +436,25 @@ select.valid {
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
+  /* Learned from https://www.w3schools.com/css/css3_animations.asp */
+  animation: cardAppear 0.8s ease-out forwards;
 }
 
 .project-card:hover {
   transform: translateY(-5px) scale(1.02);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Learned from https://www.w3schools.com/css/css3_animations.asp */
+@keyframes cardAppear {
+  0% {
+    opacity: 0.25;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .project-card .image-area img {
