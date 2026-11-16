@@ -74,6 +74,7 @@ main {
   flex: 1;
   filter: drop-shadow(0 10px 8px rgb(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgb(0, 0, 0, 0.1));
 }
+
 #gallery-section {
   background-color: white;
   margin-top: var(--page-vertical-margin);
@@ -385,8 +386,23 @@ select.valid {
   margin-bottom: var(--page-vertical-margin);
 }
 
+.filter-btn {
+  background-color: white;
+  color: var(--text-color);
+  border: 2px solid var(--text-color);
+  padding: 8px 16px;
+  border-radius: var(--radius-size);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+  background-color: var(--text-color);
+  color: white;
+}
+
 #project-gallery {
-  margin-top: 10px;
+  margin-top: 12px;
   width: 100%;
   max-width: 900px;
   display: grid;

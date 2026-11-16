@@ -56,6 +56,7 @@ const projects = [
   },
 ];
 
+// Get the project gallery div tag
 const projectGalleryDiv = document.getElementById('project-gallery');
 console.log(projectGalleryDiv);
 
@@ -127,12 +128,21 @@ console.log(filterButtons);
 
 // Go through all filter buttons and add event listener and filter function
 filterButtons.forEach((filterButton) => {
-  console.log(filterButton);
+  // console.log(filterButton);
 
   filterButton.addEventListener('click', function (event) {
-    console.log(event.target);
-    console.log(event.target.getAttribute('data-category'));
+    // console.log(event.target);
+    // console.log(event.target.getAttribute('data-category'));
 
+    // Remove active from the previous button by removing on all
+    filterButtons.forEach((btn) => {
+      btn.classList.remove('active');
+    });
+
+    // Add active on the current button
+    filterButton.classList.add('active');
+
+    // Get what category is clicked
     clickedCategory = event.target.getAttribute('data-category');
 
     // If the user clicks the "All projects" button show all
@@ -142,6 +152,7 @@ filterButtons.forEach((filterButton) => {
 
     // Else show the selected projects only
     else {
+      // Filter function returning an array of projects by category selected
       const filteredProjects = projects.filter((project) => {
         return project.category === clickedCategory;
       });
