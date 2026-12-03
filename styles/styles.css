@@ -513,6 +513,7 @@ select.valid {
   font-weight: bold;
   text-decoration: none;
   margin-top: auto;
+  align-self: start;
   display: inline-block;
   transition: color 0.2s ease;
 }
