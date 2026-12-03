@@ -1,3 +1,15 @@
+/* Standard light theme */
+
+body {
+  background-color: rgb(255, 247, 237);
+  color: rgb(124, 45, 18);
+}
+
+body.light-theme .project-card {
+  background-color: white;
+  border-color: rgb(124, 45, 18);
+}
+
 /* Dark theme */
 
 body.dark {
