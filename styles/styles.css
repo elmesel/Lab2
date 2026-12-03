@@ -74,12 +74,30 @@ body {
 .nav-right-side {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
 }
 
 .theme-switcher {
   display: flex;
-  gap: 6px;
+  gap: 3px;
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--text-color);
+  border: 2px solid var(--text-color);
+  padding: 4px;
+  border-radius: var(--radius-size);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-btn.active {
+  background-color: var(--text-color);
+  color: var(--nav-foot-color);
 }
 
 main {
