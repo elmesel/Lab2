@@ -17,13 +17,17 @@ function loadTheme() {
 }
 
 function applyTheme(theme) {
-  console.log(theme);
+  //console.log(theme);
+
+  // Remove possibility of active on all buttons
   themeButtons.forEach((btn) => {
     btn.classList.remove('active');
   });
 
+  // Get the themebutton element
+
   const themeButtonClicked = document.querySelector(`.theme-btn[data-theme="${theme}"]`);
-  console.log(themeButtonClicked);
+  // console.log(themeButtonClicked);
 
   // Add active on the current button
   themeButtonClicked.classList.add('active');
@@ -35,6 +39,7 @@ function applyTheme(theme) {
   body.classList.add(theme);
   saveTheme(theme);
 }
+
 // Load saved theme when page loads
 window.addEventListener('load', function () {
   loadTheme();
@@ -48,26 +53,9 @@ console.log(themeButtons);
 // Go through all theme buttons and add event listener
 themeButtons.forEach((themeButton) => {
   themeButton.addEventListener('click', function (event) {
-    console.log(event.target);
-    // console.log(event.target.getAttribute('data-category'));
-
-    // Remove active from the previous button by removing on all
-    themeButtons.forEach((btn) => {
-      btn.classList.remove('active');
-    });
-
-    // Add active on the current button
-    themeButton.classList.add('active');
-
-    // Clear previous classes
-    body.classList.remove('light-theme', 'dark-theme', 'blue-theme');
-
     // Get what theme is clicked
-    clickedTheme = themeButton.getAttribute('data-theme');
+    const clickedTheme = themeButton.getAttribute('data-theme');
     console.log(clickedTheme);
-
-    // Add new theme
-    body.classList.add(clickedTheme);
-    saveTheme(clickedTheme);
+    applyTheme(clickedTheme);
   });
 });
