@@ -2,6 +2,8 @@
   --text-color: rgb(124, 45, 18);
   --bg-color: rgb(255, 247, 237);
   --nav-foot-color: rgb(253, 186, 116);
+  --section-bg-color: #ffffff;
+  --card-bg-color: #ffffff;
   --page-horizontal-margin: 100px;
   --page-vertical-margin: 48px;
   --radius-size: 12px;
@@ -374,7 +376,7 @@ select.valid {
 /* Project gallery CSS */
 
 #project-gallery-section {
-  background-color: white;
+  background-color: var(--section-bg-color);
   margin-top: var(--page-vertical-margin);
   margin-left: var(--page-horizontal-margin);
   margin-right: var(--page-horizontal-margin);
@@ -394,7 +396,7 @@ select.valid {
 }
 
 .filter-btn {
-  background-color: white;
+  background-color: transparent;
   color: var(--text-color);
   border: 2px solid var(--text-color);
   padding: 8px 16px;
@@ -405,7 +407,7 @@ select.valid {
 
 .filter-btn.active {
   background-color: var(--text-color);
-  color: white;
+  color: var(--section-bg-color);
 }
 
 #project-counter {
@@ -436,7 +438,7 @@ select.valid {
 .project-card {
   border: 2px solid var(--text-color);
   border-radius: var(--radius-size);
-  background-color: white;
+  background-color: var(--card-bg-color);
   overflow: hidden;
   display: flex;
   flex-direction: column;

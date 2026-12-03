@@ -1,8 +1,11 @@
 /* Standard light theme */
 
 body.light-theme {
-  background-color: rgb(255, 247, 237);
-  color: rgb(124, 45, 18);
+  --bg-color: rgb(255, 247, 237);
+  --section-bg-color: #ffffff;
+  --nav-foot-color: rgb(253, 186, 116);
+  --card-bg-color: #fafafa;
+  --text-color: rgb(124, 45, 18);
 }
 
 body.light-theme .project-card {
@@ -13,23 +16,27 @@ body.light-theme .project-card {
 /* Dark theme */
 
 body.dark-theme {
-  background-color: gray;
-  color: white;
+  --bg-color: #121214;
+  --section-bg-color: #1e1e22;
+  --nav-foot-color: #2c2c32;
+  --card-bg-color: #27272c;
+  --text-color: #f4f4f5;
 }
 
 body.dark-theme .project-card {
-  background-color: #332f2f;
   border-color: #545353;
 }
 
 /* Blue theme */
 
 body.blue-theme {
-  background-color: #e3f2fd;
-  color: #0a2540;
+  --bg-color: #dbeafe;
+  --section-bg-color: #f8fafc;
+  --nav-foot-color: #93c5fd;
+  --card-bg-color: #ffffff;
+  --text-color: #0f172a;
 }
 
 body.blue-theme .project-card {
-  background-color: #f8fafc;
   border-color: #dbeafe;
 }
