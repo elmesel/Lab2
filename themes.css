@@ -1,3 +1,11 @@
+/* Dark theme */
+
 body.dark {
   background-color: gray;
+  color: white;
+}
+
+body.dark-theme .project-card {
+  background-color: #332f2f;
+  border-color: #545353;
 }
