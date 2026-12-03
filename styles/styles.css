@@ -71,6 +71,17 @@ body {
   font-family: sans-serif;
 }
 
+.nav-right-side {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.theme-switcher {
+  display: flex;
+  gap: 6px;
+}
+
 main {
   width: 100%;
   flex: 1;

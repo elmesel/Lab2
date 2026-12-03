@@ -13,7 +13,7 @@ themeButtons.forEach((themeButton) => {
     body.classList.remove('light-theme', 'dark-theme', 'blue-theme');
 
     // Get what theme is clicked
-    clickedTheme = event.target.getAttribute('data-theme');
+    clickedTheme = themeButton.getAttribute('data-theme');
     console.log(clickedTheme);
 
     // Add new theme
