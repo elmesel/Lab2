@@ -41,9 +41,9 @@ function applyTheme(theme) {
 }
 
 // Load saved theme when page loads
-window.addEventListener('load', function () {
-  loadTheme();
-});
+// window.addEventListener('load', function () {
+//   loadTheme();
+// });
 
 const themeButtons = document.querySelectorAll('.theme-btn');
 //const body = document.querySelector('body');
@@ -59,3 +59,8 @@ themeButtons.forEach((themeButton) => {
     applyTheme(clickedTheme);
   });
 });
+
+// Removed the window.addEventListener to load theme immediately after HTML-structure has been read through to reduce
+// risk of the standard theme showing if another one is saved in cookies, because window.addEventListener is executed
+// after the whole page is loaded
+loadTheme();
