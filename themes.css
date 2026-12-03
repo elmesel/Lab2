@@ -6,7 +6,7 @@ body {
 }
 
 body.light-theme .project-card {
-  background-color: white;
+  background-color: #fafafa;
   border-color: rgb(124, 45, 18);
 }
 
@@ -20,4 +20,16 @@ body.dark {
 body.dark-theme .project-card {
   background-color: #332f2f;
   border-color: #545353;
+}
+
+/* Blue theme */
+
+body.blue {
+  background-color: #e3f2fd;
+  color: #0a2540;
+}
+
+body.blue-theme .project-card {
+  background-color: #f8fafc;
+  border-color: #dbeafe;
 }
