@@ -180,7 +180,7 @@ filterButtons.forEach((filterButton) => {
     filterButton.classList.add('active');
 
     // Get what category is clicked
-    clickedCategory = event.target.getAttribute('data-category');
+    const clickedCategory = event.target.getAttribute('data-category');
 
     // If the user clicks the "All projects" button show all
     if (clickedCategory === 'All') {
