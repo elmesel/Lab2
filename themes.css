@@ -28,13 +28,14 @@ body.light-theme .project-card {
 /* Dark theme */
 
 body.dark-theme {
-  --bg-color: #09090b;
-  --section-bg-color: #18181b;
-  --nav-foot-color: #27272a;
-  --card-bg-color: #222226;
-  --text-color: #ffffff;
-  --social-bg: rgba(255, 255, 255, 0.08);
-  --social-hover: rgba(255, 255, 255, 0.16);
+  --bg-color: #0f172a;
+  --section-bg-color: #1e293b;
+  --nav-foot-color: #1e293b;
+  --card-bg-color: #273549;
+  --text-color: #f8fafc;
+  --social-bg: rgba(248, 250, 252, 0.08);
+  --social-hover: rgba(248, 250, 252, 0.16);
+  --footer-border: rgba(248, 250, 252, 0.14);
 
   transition:
     background-color 0.3s ease,
@@ -63,6 +64,7 @@ body.blue-theme {
   --text-color: #0f172a;
   --social-bg: rgba(15, 23, 42, 0.08);
   --social-hover: rgba(15, 23, 42, 0.16);
+  --footer-border: rgba(15, 23, 42, 0.16);
 
   transition:
     background-color 0.3s ease,

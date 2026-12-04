@@ -754,14 +754,15 @@ footer h2 {
   color: var(--text-color);
 }
 
+/* Got help from AI on the styling here */
 .socialmedia-links-list a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px; /* ÄNDRAT: tidigare 2.5rem */
-  height: 40px; /* ÄNDRAT: tidigare 2.5rem */
-  border-radius: 50%; /* ÄNDRAT: tidigare 9999px */
-  background-color: var(--social-bg, rgba(255, 255, 255, 0.35)); /* ÄNDRAT: fallback lagd till */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--border-color, rgba(255, 255, 255, 0.35));
   color: var(--text-color);
   transition:
     transform 0.2s ease,

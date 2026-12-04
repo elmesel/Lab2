@@ -62,5 +62,5 @@ themeButtons.forEach((themeButton) => {
 
 // Removed the window.addEventListener to load theme immediately after HTML-structure has been read through to reduce
 // risk of the standard theme showing if another one is saved in cookies, because window.addEventListener is executed
-// after the whole page is loaded
+// after the whole page is loaded, however both works
 loadTheme();
