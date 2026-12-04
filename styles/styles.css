@@ -358,7 +358,7 @@ select.valid {
 
 #projects-section {
   position: relative;
-  background-color: white;
+  background-color: var(--section-bg-color);
   margin-top: var(--page-vertical-margin);
   margin-left: var(--page-horizontal-margin);
   margin-right: var(--page-horizontal-margin);

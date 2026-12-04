@@ -66,6 +66,8 @@ const projectGallerySection = document.getElementById('project-gallery-section')
 const pageSwitchButtons = document.querySelectorAll('.page-switch-btn');
 
 console.log(pageSwitchButtons);
+
+// Go through both buttons and add event listener
 pageSwitchButtons.forEach((button) => {
   button.addEventListener('click', () => {
     // Switches class to hide or show
