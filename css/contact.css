@@ -1,0 +1,206 @@
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  /* border: 2px solid var(--text-color); */
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  transition: border-color 0.3s ease;
+}
+
+input[type='submit'],
+input[type='button'] {
+  background-color: var(--text-color);
+  color: var(--section-bg-color);
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 75px;
+}
+
+input[type='submit']:hover,
+input[type='button']:hover {
+  opacity: 0.85;
+}
+
+.contact-me img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+label {
+  font-weight: bold;
+  padding-bottom: 1px;
+}
+
+.label-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.message-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.message-area textarea {
+  height: 100%;
+  resize: both;
+  padding: 8px;
+}
+
+.form-halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.form-first-half,
+.form-second-half {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+#character-counter {
+  height: 8px;
+  font-size: 12px;
+  color: var(--text-color);
+  padding-left: 4px;
+}
+
+/* I got inspiration from AI with this styling */
+.alert-box {
+  position: fixed;
+
+  /* Placement of the box */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background-color: var(--nav-foot-color);
+  color: var(--text-color);
+  padding: 20px 40px;
+  border: 2px solid var(--text-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+
+  /* Fade out */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+.alert-box.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.form-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 10px;
+  display: block;
+  margin-top: 2px;
+  width: 100%;
+  overflow-wrap: break-word;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.1s ease,
+    visibility 0.1s ease;
+}
+
+.error-message.visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+input.invalid,
+textarea.invalid,
+select.invalid {
+  border-color: #dc3545;
+}
+
+.error-message[style*='visibility: visible'] {
+  visibility: visible;
+}
+
+input.valid,
+textarea.valid,
+select.valid {
+  border-color: green;
+}
+
+@media only screen and (max-width: 599px) {
+  #contact-section {
+    background-color: var(--bg-color);
+    margin: 0;
+  }
+  .form-halves {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-first-half,
+  .form-second-half {
+    width: 300px;
+  }
+
+  .message-area textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+}
+
+@media only screen and (min-width: 600px) and (max-width: 999px) {
+  .form-halves {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .form-first-half,
+  .form-second-half {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media only screen and (min-width: 1000px) {
+  .form-halves {
+    grid-template-columns: 294px 294px;
+    justify-content: center;
+  }
+}
