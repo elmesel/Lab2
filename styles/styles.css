@@ -2,6 +2,9 @@
   --text-color: rgb(92, 29, 9);
   --bg-color: rgb(255, 247, 237);
   --nav-foot-color: rgb(253, 186, 116);
+  --social-bg: rgba(92, 29, 9, 0.08);
+  --social-hover: rgba(92, 29, 9, 0.16);
+  --footer-border: rgba(92, 29, 9, 0.16);
   --section-bg-color: #ffffff;
   --card-bg-color: #ffffff;
   --page-horizontal-margin: 100px;
@@ -658,32 +661,78 @@ select.valid {
 
 footer {
   background-color: var(--nav-foot-color);
+  border-top: 1px solid var(--footer-border);
   display: flex;
-  flex-direction: column;
-  padding-top: 20px;
-  padding-left: 100px;
-  padding-right: 100px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 100px;
   filter: drop-shadow(0 10px 8px rgb(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgb(0, 0, 0, 0.1));
 }
 
 footer h2 {
-  font-size: 16px;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+  opacity: 0.85;
 }
-.footer-titles {
+
+.footer-more-info,
+.footer-social-media {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
 }
 
 .footer-social-media {
-  display: flex;
-  justify-content: space-between;
-  padding: 0;
+  text-align: center;
   align-items: center;
 }
 
-.footer-social-media p {
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links button,
+.footer-links a {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-color);
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.footer-links button:hover,
+.footer-links button:focus-visible,
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-social-media p,
+.footer-more-info li {
   font-size: 16px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.footer-more-info p {
+  font-size: 14px;
+  opacity: 0.65;
 }
 
 .clickable-information {
@@ -694,25 +743,43 @@ footer h2 {
 }
 
 .socialmedia-links-list {
+  padding: 0px;
+  margin: 0px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 6px;
   text-decoration: none;
   list-style-type: none;
   color: var(--text-color);
 }
 
-.socialmedia-links-list li a {
+.socialmedia-links-list a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; /* ÄNDRAT: tidigare 2.5rem */
+  height: 40px; /* ÄNDRAT: tidigare 2.5rem */
+  border-radius: 50%; /* ÄNDRAT: tidigare 9999px */
+  background-color: var(--social-bg, rgba(255, 255, 255, 0.35)); /* ÄNDRAT: fallback lagd till */
   color: var(--text-color);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.socialmedia-links-list a:hover,
+.socialmedia-links-list a:focus-visible {
+  transform: translateY(-3px);
+  background-color: var(--text-color);
+  color: var(--nav-foot-color);
 }
 
 .socialmedia-image {
   fill: currentColor;
-  height: 28px;
-}
-
-.socialmedia-links-list a:hover .socialmedia-image {
-  opacity: 0.5;
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 /* Keyboard focus styles for navigation links, buttons and form controls */
@@ -777,15 +844,30 @@ select:focus-visible {
     margin-bottom: 12px;
   }
 
-  .footer-social-media,
-  .footer-titles {
-    flex-wrap: wrap;
+  footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 16px;
+  }
+
+  .footer-more-info,
+  .footer-social-media {
+    align-items: center;
     justify-content: center;
     text-align: center;
   }
 
+  .footer-more-info {
+    justify-content: center;
+  }
+
+  .socialmedia-links-list {
+    justify-content: center;
+  }
+
   .footer-social-media p,
-  .footer-titles p {
+  .footer-more-info p {
     padding-left: 2px;
     padding-right: 2px;
   }
@@ -873,6 +955,19 @@ select:focus-visible {
   #project-gallery,
   #about-section .cards {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (min-width: 600px) and (max-width: 622px) {
+  footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .footer-more-info {
+    align-items: center;
   }
 }
 
