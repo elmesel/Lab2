@@ -1,5 +1,5 @@
 :root {
-  --text-color: rgb(124, 45, 18);
+  --text-color: rgb(92, 29, 9);
   --bg-color: rgb(255, 247, 237);
   --nav-foot-color: rgb(253, 186, 116);
   --section-bg-color: #ffffff;
@@ -563,7 +563,7 @@ select.valid {
 .project-card .description {
   margin: 0;
   font-size: 14px;
-  color: gray;
+  color: #525252;
   height: auto;
   line-height: 1.4;
 }
@@ -809,6 +809,11 @@ select:focus-visible {
   #project-gallery {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .page-switch-btn {
+    position: static;
+    margin-bottom: 12px;
   }
 
   .footer-social-media,
