@@ -60,6 +60,20 @@ const projects = [
 const projectGalleryDiv = document.getElementById('project-gallery');
 console.log(projectGalleryDiv);
 
+// Get the section tags and page switch buttons
+const projectsSection = document.getElementById('projects-section');
+const projectGallerySection = document.getElementById('project-gallery-section');
+const pageSwitchButtons = document.querySelectorAll('.page-switch-btn');
+
+console.log(pageSwitchButtons);
+pageSwitchButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    // Switches class to hide or show
+    projectsSection.classList.toggle('is-hidden');
+    projectGallerySection.classList.toggle('is-hidden');
+  });
+});
+
 function showProjects(projectArray) {
   // We need to clear the page of recent cards
   projectGalleryDiv.replaceChildren();

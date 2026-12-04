@@ -357,6 +357,7 @@ select.valid {
 /* Project page CSS*/
 
 #projects-section {
+  position: relative;
   background-color: white;
   margin-top: var(--page-vertical-margin);
   margin-left: var(--page-horizontal-margin);
@@ -436,6 +437,10 @@ select.valid {
 .page-switch-btn:hover {
   background-color: var(--text-color);
   color: var(--section-bg-color);
+}
+
+.is-hidden {
+  display: none !important;
 }
 
 .filter-buttons {
