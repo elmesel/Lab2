@@ -675,7 +675,7 @@ footer {
 footer h2 {
   font-size: 14px;
   margin: 0 0 10px 0;
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .footer-more-info,
@@ -727,12 +727,12 @@ footer h2 {
 .footer-more-info li {
   font-size: 16px;
   margin: 0;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .footer-more-info p {
   font-size: 14px;
-  opacity: 0.65;
+  opacity: 1;
 }
 
 .clickable-information {
