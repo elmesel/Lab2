@@ -107,17 +107,18 @@ main {
   filter: drop-shadow(0 10px 8px rgb(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgb(0, 0, 0, 0.1));
 }
 
-#gallery-section {
+#gallery-section,
+#contact-section,
+#projects-section,
+#project-gallery-section {
+  position: relative;
   background-color: var(--section-bg-color);
-  margin-top: var(--page-vertical-margin);
-  margin-left: var(--page-horizontal-margin);
-  margin-right: var(--page-horizontal-margin);
+  margin: var(--page-vertical-margin) var(--page-horizontal-margin);
   padding: 40px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: var(--page-vertical-margin);
 }
 
 .gallery-grid-container {
@@ -163,19 +164,6 @@ figure.gallery-grid-card {
 
 .gallery-grid-card-image img:hover {
   transform: scale(1.1);
-}
-
-#contact-section {
-  background-color: var(--section-bg-color);
-  margin-top: var(--page-vertical-margin);
-  margin-left: var(--page-horizontal-margin);
-  margin-right: var(--page-horizontal-margin);
-  padding: 40px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: var(--page-vertical-margin);
 }
 
 .contact-form {
@@ -357,20 +345,6 @@ select.valid {
 
 /* Project page CSS*/
 
-#projects-section {
-  position: relative;
-  background-color: var(--section-bg-color);
-  margin-top: var(--page-vertical-margin);
-  margin-left: var(--page-horizontal-margin);
-  margin-right: var(--page-horizontal-margin);
-  padding: 40px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: var(--page-vertical-margin);
-}
-
 .projects {
   margin-bottom: 16px;
   background-color: var(--bg-color);
@@ -405,20 +379,6 @@ select.valid {
 }
 
 /* Project gallery CSS */
-
-#project-gallery-section {
-  position: relative;
-  background-color: var(--section-bg-color);
-  margin-top: var(--page-vertical-margin);
-  margin-left: var(--page-horizontal-margin);
-  margin-right: var(--page-horizontal-margin);
-  padding: 40px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: var(--page-vertical-margin);
-}
 
 .page-switch-btn {
   position: absolute;
@@ -632,7 +592,7 @@ select.valid {
 }
 
 .experience {
-  background-color: white;
+  background-color: var(--section-bg-color);
   border-radius: var(--radius-size);
   padding-left: 16px;
   padding-right: 16px;
@@ -851,12 +811,10 @@ select:focus-visible {
     padding: 0;
   }
 
-  #gallery-section {
-    background-color: var(--bg-color);
-    margin: 0;
-  }
-
-  #contact-section {
+  #gallery-section,
+  #contact-section,
+  #projects-section,
+  #project-gallery-section {
     background-color: var(--bg-color);
     margin: 0;
   }
@@ -878,11 +836,6 @@ select:focus-visible {
   .message-area textarea {
     min-height: 150px;
     resize: vertical;
-  }
-
-  #projects-section {
-    background-color: var(--bg-color);
-    margin: 0;
   }
 
   .projects {
@@ -910,11 +863,6 @@ select:focus-visible {
     align-items: center;
     display: block;
     margin: auto;
-  }
-
-  #project-gallery-section {
-    background-color: var(--bg-color);
-    margin: 0;
   }
 
   .hero-section {
