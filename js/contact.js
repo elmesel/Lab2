@@ -22,6 +22,12 @@ function validateEmail(email) {
   return emailRegex.test(email);
 }
 
+// Validate phone number function
+function validatePhoneNumber(phone) {
+  const phoneNumberRegex = /^\d*$/;
+  return phoneNumberRegex.test(phone);
+}
+
 // Validate subject function
 function validateSubject(subject) {
   if (subject !== '') {
@@ -67,7 +73,7 @@ const showError = (inputElement, message) => {
   inputElement.classList.remove('valid');
 };
 
-const clearError = (inputElement) => {
+const clearError = (inputElement, markValid = true) => {
   const pElement = inputElement.parentElement;
   const errorMessageElement = pElement.querySelector('.error-message');
   if (errorMessageElement) {
@@ -75,7 +81,12 @@ const clearError = (inputElement) => {
     errorMessageElement.classList.remove('visible');
   }
   inputElement.classList.remove('invalid');
-  inputElement.classList.add('valid');
+
+  if (markValid) {
+    inputElement.classList.add('valid');
+  } else {
+    inputElement.classList.remove('valid');
+  }
 };
 
 // Added event listener to the clear button
@@ -123,6 +134,13 @@ form.addEventListener('submit', function (event) {
     isValid = false;
   } else {
     clearError(emailInput);
+  }
+
+  if (!validatePhoneNumber(phoneInput.value)) {
+    showError(phoneInput, 'Please enter a valid phone number using only numbers');
+    isValid = false;
+  } else {
+    clearError(phoneInput, phoneInput.value != '');
   }
 
   if (!validateSubject(subjectInput.value)) {
