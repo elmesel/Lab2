@@ -44,7 +44,7 @@ function validateMessage(message) {
 function clearForm() {
   form.reset();
   characterCounter.textContent = '0/20 characters';
-  characterCounter.style.color = 'black';
+  characterCounter.style.color = 'var(--text-color)';
 
   // To get rid of border colors and errors
   const inputs = [fnameInput, lnameInput, emailInput, phoneInput, subjectInput, messageInput];
@@ -95,7 +95,7 @@ messageInput.addEventListener('input', function () {
   } else {
     characterCounter.textContent = messageInput.value.length + '/20 characters';
 
-    characterCounter.style.color = 'black';
+    characterCounter.style.color = 'var(--text-color)';
   }
 });
 

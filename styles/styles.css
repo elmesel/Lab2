@@ -107,7 +107,7 @@ main {
 }
 
 #gallery-section {
-  background-color: white;
+  background-color: var(--section-bg-color);
   margin-top: var(--page-vertical-margin);
   margin-left: var(--page-horizontal-margin);
   margin-right: var(--page-horizontal-margin);
@@ -165,7 +165,7 @@ figure.gallery-grid-card {
 }
 
 #contact-section {
-  background-color: white;
+  background-color: var(--section-bg-color);
   margin-top: var(--page-vertical-margin);
   margin-left: var(--page-horizontal-margin);
   margin-right: var(--page-horizontal-margin);
@@ -204,7 +204,7 @@ textarea {
 input[type='submit'],
 input[type='button'] {
   background-color: var(--text-color);
-  color: white;
+  color: var(--section-bg-color);
   padding: 8px;
   border: none;
   border-radius: 4px;
@@ -214,7 +214,7 @@ input[type='button'] {
 
 input[type='submit']:hover,
 input[type='button']:hover {
-  background-color: rgb(182, 114, 92);
+  opacity: 0.85;
 }
 
 .contact-me img {
@@ -269,7 +269,7 @@ label {
 #character-counter {
   height: 8px;
   font-size: 12px;
-  color: black;
+  color: var(--text-color);
   padding-left: 4px;
 }
 
@@ -627,6 +627,7 @@ select.valid {
 #about-section .skill-rating,
 #about-section .card {
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
+  background-color: var(--section-bg-color);
 }
 
 .experience {
@@ -933,7 +934,7 @@ select:focus-visible {
   #about-section .experience,
   #about-section .skill-rating,
   #about-section .card {
-    background-color: #ffffff;
+    background-color: var(--section-bg-color);
     filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
   }
 }
