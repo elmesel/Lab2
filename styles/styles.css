@@ -10,6 +10,13 @@
   --font-family: sans-serif;
 }
 
+/* This makes the width intact even when padding and border are added */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   background-color: var(--bg-color);
   margin: 0;
@@ -64,9 +71,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px;
-  padding-left: 100px;
-  padding-right: 100px;
+  padding: 8px 100px;
   background-color: var(--nav-foot-color);
   filter: drop-shadow(0 10px 8px rgb(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgb(0, 0, 0, 0.1));
   font-family: sans-serif;
@@ -144,7 +149,6 @@ figure.gallery-grid-card {
 }
 
 .gallery-grid-card-image {
-  box-sizing: border-box;
   border: 2px solid var(--text-color);
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -172,7 +176,6 @@ figure.gallery-grid-card {
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
-  box-sizing: border-box;
 }
 
 input[type='text'],
@@ -185,7 +188,6 @@ textarea {
   /* border: 2px solid var(--text-color); */
   border: 2px solid #ccc;
   border-radius: 4px;
-  box-sizing: border-box;
   background-color: white;
   transition: border-color 0.3s ease;
 }
@@ -231,7 +233,6 @@ label {
   flex: 1;
 }
 .message-area textarea {
-  box-sizing: border-box;
   height: 100%;
   resize: both;
   padding: 8px;
@@ -306,7 +307,6 @@ label {
   display: block;
   margin-top: 2px;
   width: 100%;
-  box-sizing: border-box;
   overflow-wrap: break-word;
 
   opacity: 0;
@@ -337,12 +337,6 @@ select.valid {
   border-color: green;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 /* Project page CSS*/
 
 .projects {
@@ -360,20 +354,20 @@ select.valid {
   text-align: left;
 }
 
-.projects-2nd img {
-  float: right;
-  width: 300px;
-  height: 200px;
-  padding-left: 4px;
-  border-radius: var(--radius-size);
-  object-fit: cover;
-}
-
 .projects img {
   float: left;
   width: 300px;
   height: 200px;
   padding-right: 8px;
+  border-radius: var(--radius-size);
+  object-fit: cover;
+}
+
+.projects-2nd img {
+  float: right;
+  width: 300px;
+  height: 200px;
+  padding-left: 4px;
   border-radius: var(--radius-size);
   object-fit: cover;
 }
@@ -555,7 +549,6 @@ select.valid {
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-sizing: border-box;
 }
 
 .hero-and-cards {
@@ -593,13 +586,9 @@ select.valid {
 
 .experience {
   background-color: var(--section-bg-color);
-  border-radius: var(--radius-size);
-  padding-left: 16px;
-  padding-right: 16px;
   padding: 20px 24px;
   border-radius: var(--radius-size);
   width: 100%;
-  box-sizing: border-box;
   text-align: left;
 }
 
@@ -624,13 +613,10 @@ select.valid {
 }
 
 .skill-rating {
-  background-color: white;
   border-radius: var(--radius-size);
-  padding-left: 16px;
-  padding-right: 16px;
+  padding: 0px 16px;
   flex: 1;
   width: 100%;
-  box-sizing: border-box;
 }
 
 .cards {
@@ -641,7 +627,6 @@ select.valid {
 }
 
 .card {
-  background-color: white;
   transition: transform 0.2s ease-in-out;
   border-radius: var(--radius-size);
   display: flex;
@@ -651,7 +636,6 @@ select.valid {
   width: 100%;
   height: auto;
   padding: 2px 16px 2px 16px;
-  box-sizing: border-box;
 }
 
 .card a {
@@ -838,24 +822,13 @@ select:focus-visible {
     resize: vertical;
   }
 
-  .projects {
-    background-color: white;
+  .projects,
+  .projects-2nd {
+    background-color: var(--section-bg-color);
     border: none;
   }
 
-  .projects-2nd {
-    background-color: white;
-  }
-
-  .projects img {
-    width: 100%;
-    height: 100%;
-    float: none;
-    align-items: center;
-    display: block;
-    margin: auto;
-  }
-
+  .projects img,
   .projects-2nd img {
     width: 100%;
     height: 100%;
@@ -882,7 +855,6 @@ select:focus-visible {
     flex-direction: column;
     align-items: center;
     gap: 32px;
-    box-sizing: border-box;
   }
 
   .card {
@@ -894,58 +866,25 @@ select:focus-visible {
     width: 86%;
     height: 180px;
   }
-
-  #about-section .experience,
-  #about-section .skill-rating,
-  #about-section .card {
-    background-color: var(--section-bg-color);
-    filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
-  }
 }
 
 @media only screen and (min-width: 600px) {
-  .gallery-grid-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  #project-gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .gallery-grid-container,
+  #project-gallery,
   #about-section .cards {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media only screen and (min-width: 768px) {
-  .gallery-grid-container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  #project-gallery {
+  .gallery-grid-container,
+  #project-gallery,
+  #about-section .cards {
     grid-template-columns: repeat(3, 1fr);
   }
 
   #about-section .hero-section {
     grid-template-columns: 1fr 1fr;
-  }
-
-  #about-section .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .card img {
-    height: 180px;
-    object-fit: cover;
-  }
-}
-
-@media only screen and (max-width: 1000px) {
-  .hero-section {
-    flex-direction: column;
-  }
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 
