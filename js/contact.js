@@ -117,14 +117,14 @@ form.addEventListener('submit', function (event) {
   let isValid = true;
 
   if (!validateName(fnameInput.value)) {
-    showError(fnameInput, 'Please enter a valid first name, no numbers or special characters.');
+    showError(fnameInput, 'Please enter a valid first name, no numbers or special characters');
     isValid = false;
   } else {
     clearError(fnameInput);
   }
 
   if (!validateName(lnameInput.value)) {
-    showError(lnameInput, 'Please enter a valid last name, no numbers or special characters.');
+    showError(lnameInput, 'Please enter a valid last name, no numbers or special characters');
     isValid = false;
   } else {
     clearError(lnameInput);
