@@ -18,8 +18,9 @@ function validateName(name) {
 
 // Validate email function
 function validateEmail(email) {
+  const emailLowerCase = email.toLowerCase();
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  return emailRegex.test(emailLowerCase);
 }
 
 // Validate phone number function
