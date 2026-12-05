@@ -185,7 +185,7 @@ select.valid {
   }
 }
 
-@media only screen and (min-width: 600px) and (max-width: 999px) {
+@media only screen and (min-width: 600px) and (max-width: 899px) {
   .form-halves {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     width: 100%;
@@ -198,7 +198,7 @@ select.valid {
   }
 }
 
-@media only screen and (min-width: 1000px) {
+@media only screen and (min-width: 900px) {
   .form-halves {
     grid-template-columns: 294px 294px;
     justify-content: center;

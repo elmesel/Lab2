@@ -104,8 +104,14 @@ function showProjects(projectArray) {
 
     // Create the image tag
     const imageTag = document.createElement('img');
-    imageTag.src = project.image;
-    imageTag.alt = project.title;
+
+    //imageTag.src = project.image;
+    //Using setAttribute
+    imageTag.setAttribute('src', project.image);
+
+    //imageTag.alt = project.title;
+    // Using setAttribute
+    imageTag.setAttribute('alt', project.title);
 
     // Create the title h3 tag
     const h3Element = document.createElement('h3');
@@ -124,7 +130,8 @@ function showProjects(projectArray) {
     // Create the link tag
     const linkTag = document.createElement('a');
     linkTag.href = project.link;
-    linkTag.target = '._blank';
+    linkTag.setAttribute('target', '_blank');
+    linkTag.setAttribute('rel', 'noopener noreferrer');
     linkTag.innerText = 'Go see my project here';
 
     const imageAreaDiv = document.createElement('div');
@@ -181,6 +188,7 @@ filterButtons.forEach((filterButton) => {
 
     // Get what category is clicked
     const clickedCategory = event.target.getAttribute('data-category');
+    console.log(clickedCategory);
 
     // If the user clicks the "All projects" button show all
     if (clickedCategory === 'All') {
@@ -189,10 +197,28 @@ filterButtons.forEach((filterButton) => {
 
     // Else show the selected projects only
     else {
+      // Method with for loop
+      let filteredProjects = [];
+      for (let i = 0; i < projects.length; i++) {
+        if (projects[i].category === clickedCategory) {
+          filteredProjects.push(projects[i]);
+        }
+      }
+
+      // Method with forEach
+      // let filteredProjects = [];
+      // console.log(filteredProjects);
+      // projects.forEach((project) => {
+      //   if (project.category === clickedCategory) {
+      //     filteredProjects.push(project);
+      //   }
+      // });
+
+      // Method with filter
       // Filter function returning an array of projects by category selected
-      const filteredProjects = projects.filter((project) => {
-        return project.category === clickedCategory;
-      });
+      // const filteredProjects = projects.filter((project) => {
+      //   return project.category === clickedCategory;
+      // });
 
       // Call showProjects function with the filtered projects
       showProjects(filteredProjects);
