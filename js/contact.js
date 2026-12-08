@@ -65,7 +65,7 @@ function clearForm() {
 const showError = (inputElement, message) => {
   const pElement = inputElement.parentElement;
   const errorMessageElement = pElement.querySelector('.error-message');
-  console.log('error');
+  //console.log('error');
   if (errorMessageElement) {
     errorMessageElement.textContent = message;
     errorMessageElement.classList.add('visible');

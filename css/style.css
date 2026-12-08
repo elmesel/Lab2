@@ -228,7 +228,7 @@ figure.gallery-grid-card {
 
 .experience-section h2,
 .skill-section h2 {
-  border-bottom: 2px solid rgb(177, 141, 141);
+  border-bottom: 2px solid var(--text-color);
 }
 
 #about-section .experience p strong,

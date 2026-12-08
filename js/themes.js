@@ -5,7 +5,7 @@ function saveTheme(theme) {
 function loadTheme() {
   // Get theme from cookie
   const cookies = document.cookie.split(';');
-  console.log(cookies);
+  //console.log(cookies);
   for (let i = 0; i < cookies.length; i++) {
     const cookie = cookies[i].trim();
     if (cookie.startsWith('selectedTheme=')) {
@@ -48,14 +48,14 @@ function applyTheme(theme) {
 const themeButtons = document.querySelectorAll('.theme-btn');
 //const body = document.querySelector('body');
 const body = document.body;
-console.log(themeButtons);
+//console.log(themeButtons);
 
 // Go through all theme buttons and add event listener
 themeButtons.forEach((themeButton) => {
   themeButton.addEventListener('click', function (event) {
     // Get what theme is clicked
     const clickedTheme = themeButton.getAttribute('data-theme');
-    console.log(clickedTheme);
+    //console.log(clickedTheme);
     applyTheme(clickedTheme);
   });
 });

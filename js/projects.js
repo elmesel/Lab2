@@ -58,14 +58,14 @@ const projects = [
 
 // Get the project gallery div tag
 const projectGalleryDiv = document.getElementById('project-gallery');
-console.log(projectGalleryDiv);
+//console.log(projectGalleryDiv);
 
 // Get the section tags and page switch buttons
 const projectsSection = document.getElementById('projects-section');
 const projectGallerySection = document.getElementById('project-gallery-section');
 const pageSwitchButtons = document.querySelectorAll('.page-switch-btn');
 
-console.log(pageSwitchButtons);
+//console.log(pageSwitchButtons);
 
 // Go through both buttons and add event listener
 pageSwitchButtons.forEach((button) => {
@@ -168,7 +168,7 @@ showProjects(projects);
 
 // Grab all filter buttons
 const filterButtons = document.querySelectorAll('.filter-btn');
-console.log(filterButtons);
+//console.log(filterButtons);
 
 // Go through all filter buttons and add event listener and filter function
 filterButtons.forEach((filterButton) => {
@@ -188,7 +188,7 @@ filterButtons.forEach((filterButton) => {
 
     // Get what category is clicked
     const clickedCategory = event.target.getAttribute('data-category');
-    console.log(clickedCategory);
+    //console.log(clickedCategory);
 
     // If the user clicks the "All projects" button show all
     if (clickedCategory === 'All') {
