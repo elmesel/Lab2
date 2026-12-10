@@ -107,9 +107,7 @@ function showProjects(projectArray) {
 
   // We change the text with the updated amounts
   projectCounter.innerHTML = `Showing <span class="project-number"> ${projectArray.length} </span> out of <span class="project-number"> ${projects.length}</span> projects`;
-  console.log(projectArray);
-  projectArray.sort((a, b) => a.title.localeCompare(b.title));
-  console.log(projectArray);
+
   // Go through each project in the project array and create a card of it
   projectArray.forEach((project) => {
     // Create the container div tag for the card
@@ -193,62 +191,52 @@ showProjects(projects);
 //projectCounter.innerText = `Showing ${projectArray.length}`;
 //projectGalleryDiv.append(projectCounter);
 
-// Grab all filter buttons
+let currentCategory = 'All';
+let currentSort = 'title';
+
+// Grab sortDropdown and all filter buttons
+const sortDropdown = document.getElementById('sort-projects');
 const filterButtons = document.querySelectorAll('.filter-btn');
-//console.log(filterButtons);
 
-// Go through all filter buttons and add event listener and filter function
+function updateProjectGallery() {
+  let filteredProjects = [];
+  for (let i = 0; i < projects.length; i++) {
+    if (currentCategory === 'All' || projects[i].category === currentCategory) {
+      filteredProjects.push(projects[i]);
+    }
+  }
+
+  // Sort on dropdown
+  if (currentSort === 'title') {
+    filteredProjects.sort((a, b) => a.title.localeCompare(b.title));
+  } else if (currentSort === 'proficiency') {
+    filteredProjects.sort((a, b) => b.proficiency - a.proficiency);
+  } else if (currentSort === 'yearsExperience') {
+    filteredProjects.sort((a, b) => b.yearsExperience - a.yearsExperience);
+  }
+
+  //console.log(filteredProjects);
+
+  showProjects(filteredProjects);
+}
+
+// Add event listener to dropdown
+sortDropdown.addEventListener('change', (event) => {
+  //console.log(event);
+  currentSort = event.target.value;
+  updateProjectGallery();
+});
+
+// Add event listener to all filter buttons
 filterButtons.forEach((filterButton) => {
-  // console.log(filterButton);
-
-  filterButton.addEventListener('click', function (event) {
-    // console.log(event.target);
-    // console.log(event.target.getAttribute('data-category'));
-
-    // Remove active from the previous button by removing on all
-    filterButtons.forEach((btn) => {
-      btn.classList.remove('active');
-    });
-
-    // Add active on the current button
+  filterButton.addEventListener('click', (event) => {
+    filterButtons.forEach((btn) => btn.classList.remove('active'));
     filterButton.classList.add('active');
 
-    // Get what category is clicked
-    const clickedCategory = event.target.getAttribute('data-category');
-    //console.log(clickedCategory);
-
-    // If the user clicks the "All projects" button show all
-    if (clickedCategory === 'All') {
-      showProjects(projects);
-    }
-
-    // Else show the selected projects only
-    else {
-      // Method with for loop
-      let filteredProjects = [];
-      for (let i = 0; i < projects.length; i++) {
-        if (projects[i].category === clickedCategory) {
-          filteredProjects.push(projects[i]);
-        }
-      }
-
-      // Method with forEach
-      // let filteredProjects = [];
-      // console.log(filteredProjects);
-      // projects.forEach((project) => {
-      //   if (project.category === clickedCategory) {
-      //     filteredProjects.push(project);
-      //   }
-      // });
-
-      // Method with filter
-      // Filter function returning an array of projects by category selected
-      // const filteredProjects = projects.filter((project) => {
-      //   return project.category === clickedCategory;
-      // });
-
-      // Call showProjects function with the filtered projects
-      showProjects(filteredProjects);
-    }
+    currentCategory = event.target.getAttribute('data-category');
+    updateProjectGallery();
   });
 });
+
+// Initial run
+updateProjectGallery();
