@@ -122,15 +122,26 @@
       <section id="project-gallery-section">
         <button class="page-switch-btn">View old project page</button>
         <h2>Project gallery</h2>
-        <div class="filter-container" id="filter-container">
-          <div class="filter-buttons">
-            <button class="filter-btn active" data-category="All">All Projects</button>
-            <button class="filter-btn" data-category="Web Development">Web Development</button>
-            <button class="filter-btn" data-category="School Project">School Project</button>
-            <button class="filter-btn" data-category="Software Engineering">Software Engineering</button>
-            <button class="filter-btn" data-category="Full Stack">Full Stack</button>
+        <div class="filter-sort-container">
+          <div class="filter-container" id="filter-container">
+            <div class="filter-buttons">
+              <button class="filter-btn active" data-category="All">All Projects</button>
+              <button class="filter-btn" data-category="Web Development">Web Development</button>
+              <button class="filter-btn" data-category="School Project">School Project</button>
+              <button class="filter-btn" data-category="Software Engineering">Software Engineering</button>
+              <button class="filter-btn" data-category="Full Stack">Full Stack</button>
+            </div>
+          </div>
+          <div class="sort-dropdown">
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Sort...</option>
+              <option value="title">Title</option>
+              <option value="proficiency">Proficiency</option>
+              <option value="yearsExperiency">Years of experience</option>
+            </select>
           </div>
         </div>
+
         <div id="project-gallery"></div>
       </section>
     </main>
