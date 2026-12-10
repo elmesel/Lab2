@@ -93,7 +93,7 @@ function showProjects(projectArray) {
   projectGalleryDiv.replaceChildren();
 
   // Grab the filter container tag where we want to display the project counter
-  const filterContainer = document.getElementById('filter-container');
+  const filterSortContainer = document.getElementById('filter-sort-container');
 
   // Since this function will run every time a filter is clicked, we check if have a project counter element already
   let projectCounter = document.getElementById('project-counter');
@@ -102,7 +102,7 @@ function showProjects(projectArray) {
   if (!projectCounter) {
     projectCounter = document.createElement('p');
     projectCounter.id = 'project-counter';
-    filterContainer.append(projectCounter);
+    filterSortContainer.append(projectCounter);
   }
 
   // We change the text with the updated amounts

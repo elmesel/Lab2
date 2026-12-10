@@ -66,6 +66,34 @@
   gap: 4px;
 }
 
+.filter-sort-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sort-dropdown {
+  align-self: center;
+  height: fit-content;
+  line-height: normal;
+  background-color: transparent;
+  color: var(--text-color);
+  border: 2px solid var(--text-color);
+  padding: 8px 36px 8px 16px;
+  border-radius: var(--radius-size);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
 .filter-btn {
   background-color: transparent;
   color: var(--text-color);
@@ -231,6 +259,10 @@
     align-items: center;
     display: block;
     margin: auto;
+  }
+
+  .sort-wrapper {
+    flex-direction: column;
   }
 }
 
