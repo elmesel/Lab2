@@ -6,6 +6,8 @@ const projects = [
     description: 'My personal portfolio built with HTML, CSS, and JavaScript',
     category: 'Web Development',
     technologies: ['HTML', 'CSS', 'JavaScript'],
+    proficiency: 2,
+    yearsExperience: 4,
     image: 'images/football-quiz.jpeg',
     link: 'https://example.com',
   },
@@ -15,6 +17,8 @@ const projects = [
     description: 'A simple todo application',
     category: 'Web Development',
     technologies: ['HTML', 'CSS', 'JavaScript'],
+    proficiency: 2,
+    yearsExperience: 3,
     image: 'images/geo-quiz.jpeg',
     link: 'https://example.com',
   },
@@ -24,6 +28,8 @@ const projects = [
     description: 'A real-time weather application using OpenWeather API',
     category: 'Web Development',
     technologies: ['JavaScript', 'API', 'CSS'],
+    proficiency: 1,
+    yearsExperience: 5,
     image: 'images/map.jpeg',
     link: 'https://example.com',
   },
@@ -33,6 +39,8 @@ const projects = [
     description: 'A fully responsive online store with a shopping cart and checkout flow',
     category: 'Full Stack',
     technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
+    proficiency: 4,
+    yearsExperience: 10,
     image: 'images/map.jpeg',
     link: 'https://example.com',
   },
@@ -42,6 +50,8 @@ const projects = [
     description: 'Search and filter delicious recipes with ingredient breakdowns',
     category: 'School Project',
     technologies: ['Vue.js', 'Tailwind CSS', 'API'],
+    proficiency: 8,
+    yearsExperience: 4,
     image: 'images/geo-quiz.jpeg',
     link: 'https://example.com',
   },
@@ -51,6 +61,8 @@ const projects = [
     description: 'A command-line tool to track monthly budgeting and spending habits',
     category: 'Software Engineering',
     technologies: ['Python', 'Click', 'SQLite'],
+    proficiency: 7,
+    yearsExperience: 1,
     image: 'images/football-quiz.jpeg',
     link: 'https://example.com',
   },
@@ -95,7 +107,9 @@ function showProjects(projectArray) {
 
   // We change the text with the updated amounts
   projectCounter.innerHTML = `Showing <span class="project-number"> ${projectArray.length} </span> out of <span class="project-number"> ${projects.length}</span> projects`;
-
+  console.log(projectArray);
+  projectArray.sort((a, b) => a.title.localeCompare(b.title));
+  console.log(projectArray);
   // Go through each project in the project array and create a card of it
   projectArray.forEach((project) => {
     // Create the container div tag for the card
@@ -122,6 +136,14 @@ function showProjects(projectArray) {
     categoryTag.innerText = project.category;
     categoryTag.classList.add('category');
 
+    // Create the proficiency tag
+    const proficiencyTag = document.createElement('div');
+    proficiencyTag.innerText = project.proficiency + '/10';
+
+    // Create the yearsExperience tag
+    const yearsExperienceTag = document.createElement('p');
+    yearsExperienceTag.innerText = project.yearsExperience;
+
     // Create the description paragraph tag
     const descriptionParagraph = document.createElement('p');
     descriptionParagraph.innerText = project.description;
@@ -146,6 +168,8 @@ function showProjects(projectArray) {
     // Append the title, category, description and link tag to the text area tag
     textAreaDiv.append(h3Element);
     textAreaDiv.append(categoryTag);
+    textAreaDiv.append(proficiencyTag);
+    textAreaDiv.append(yearsExperienceTag);
     textAreaDiv.append(descriptionParagraph);
     textAreaDiv.append(linkTag);
 
