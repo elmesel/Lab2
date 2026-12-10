@@ -94,6 +94,12 @@
   transition: all 0.2s ease;
 }
 
+.sort-dropdown:hover {
+  opacity: 0.85;
+  background-color: var(--text-color);
+  color: var(--section-bg-color);
+}
+
 .filter-btn {
   background-color: transparent;
   color: var(--text-color);
@@ -152,6 +158,14 @@
     box-shadow 0.25s ease;
   /* Learned from https://www.w3schools.com/css/css3_animations.asp */
   animation: cardAppear 0.8s ease-out forwards;
+}
+
+.project-card .meta-info {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.75;
 }
 
 .project-card:hover {

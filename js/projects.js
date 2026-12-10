@@ -62,7 +62,7 @@ const projects = [
     category: 'Software Engineering',
     technologies: ['Python', 'Click', 'SQLite'],
     proficiency: 7,
-    yearsExperience: 1,
+    yearsExperience: 3,
     image: 'images/football-quiz.jpeg',
     link: 'https://example.com',
   },
@@ -137,12 +137,15 @@ function showProjects(projectArray) {
     categoryTag.classList.add('category');
 
     // Create the proficiency tag
-    const proficiencyTag = document.createElement('div');
-    proficiencyTag.innerText = project.proficiency + '/10';
+    const proficiencyTag = document.createElement('p');
+    proficiencyTag.classList.add('meta-info');
+    proficiencyTag.innerText = project.proficiency + '/10' + ' proficiency';
 
     // Create the yearsExperience tag
     const yearsExperienceTag = document.createElement('p');
-    yearsExperienceTag.innerText = project.yearsExperience;
+    yearsExperienceTag.classList.add('meta-info');
+
+    yearsExperienceTag.innerText = project.yearsExperience + ' years of experience';
 
     // Create the description paragraph tag
     const descriptionParagraph = document.createElement('p');
